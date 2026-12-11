@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ankit's 2026 Wrapped</title>
+<meta name="description" content="My 2026 year in review: code shipped, apps built, and a job hunt that went global.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e5287f;--blue:#1d3ac9;--lime:#c9f03c;--orange:#f2652b;--ink:#0b0b14;--paper:#fff8ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:#fff;overflow-x:hidden}
+section{min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:64px 24px;position:relative;overflow:hidden}
+h1,h2,.big{font-family:"Archivo Black",Impact,sans-serif;line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
+h1{font-size:clamp(48px,13vw,140px)}
+h2{font-size:clamp(30px,7.5vw,76px)}
+.big{font-size:clamp(110px,34vw,320px);line-height:.85}
+.kicker{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px;opacity:.85;margin-bottom:18px}
+.sub{font-size:clamp(17px,4.4vw,22px);max-width:560px;margin-top:20px;line-height:1.45}
+.tag{display:inline-block;background:var(--lime);color:var(--ink);font-family:"Archivo Black";text-transform:uppercase;padding:8px 18px;transform:rotate(-3deg);font-size:clamp(18px,5vw,30px);margin-top:18px}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9;z-index:0}
+section>*{position:relative;z-index:1}
+.s1{background:var(--pink)} .s2{background:var(--blue)} .s3{background:var(--lime);color:var(--ink)} .s4{background:var(--orange)}
+.s5{background:var(--ink)} .s6{background:var(--pink)} .s7{background:var(--blue)} .s8{background:var(--paper);color:var(--ink)}
+.track{position:absolute;left:-10%;right:-10%;bottom:-40px;height:160px;border-top:14px solid #fff;border-radius:50% 50% 0 0;opacity:.35}
+.reveal{opacity:0;transform:translateY(40px) scale(.96);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.in .reveal{opacity:1;transform:none}
+.in .reveal:nth-child(2){transition-delay:.12s}.in .reveal:nth-child(3){transition-delay:.24s}.in .reveal:nth-child(4){transition-delay:.36s}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:900px;width:100%;margin-top:28px}
+.card{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:22px;text-align:left;cursor:pointer;min-height:150px;perspective:800px}
+.card b{font-family:"Archivo Black";font-size:22px;text-transform:uppercase;display:block;margin-bottom:6px}
+.card .back{display:none;font-size:15px;line-height:1.45}
+.card.flip .front{display:none}.card.flip .back{display:block}
+.card .hint{font-size:12px;opacity:.7;margin-top:10px;text-transform:uppercase;letter-spacing:.12em}
+.s3 .card{background:rgba(11,11,20,.06);border-color:rgba(11,11,20,.2)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.pill{background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px;width:100%;margin-top:26px}
+.stat{background:rgba(255,255,255,.12);border-radius:16px;padding:16px 8px}
+.stat .n{font-family:"Archivo Black";font-size:clamp(34px,9vw,56px)}
+.stat .l{font-size:13px;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+.vote{display:flex;flex-direction:column;gap:10px;max-width:460px;width:100%;margin-top:24px}
+.vote button{font:800 17px Inter;padding:16px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;position:relative;overflow:hidden;text-align:left}
+.vote button .fill{position:absolute;inset:0;width:0;background:var(--lime);transition:width .7s;z-index:0}
+.vote button span{position:relative;z-index:1}
+.vote button .pct{float:right}
+a.btn{display:inline-block;margin:8px;padding:14px 26px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800}
+.s8 a.btn.alt{background:var(--pink)}
+.progress{position:fixed;top:0;left:0;height:5px;background:var(--lime);z-index:9;width:0}
+.scroll{position:absolute;bottom:26px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.scroll{animation:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<section class="s1">
+  <div class="blob" style="width:420px;height:420px;background:var(--orange);top:-120px;right:-140px"></div>
+  <div class="blob" style="width:300px;height:300px;background:var(--blue);bottom:-90px;left:-110px"></div>
+  <p class="kicker reveal">Ankit Singh Solanki presents</p>
+  <h1 class="reveal">2026<br>Wrapped</h1>
+  <div class="tag reveal">Code · Ship · Go global</div>
+  <div class="scroll">scroll ↓</div>
+</section>
+
+<section class="s2">
+  <p class="kicker reveal">The apps I build on</p>
+  <div class="big reveal">15M+</div>
+  <h2 class="reveal">downloads</h2>
+  <p class="sub reveal">Across the production apps I've helped build at The NineHertz, including Hiferr (10M+) and Cevaheer (5M+). Real people, real scale.</p>
+  <div class="track"></div>
+</section>
+
+<section class="s3">
+  <p class="kicker reveal">Things I owned this year</p>
+  <h2 class="reveal">Tap to flip</h2>
+  <div class="cards reveal">
+    <div class="card"><div class="front"><b>Hiferr</b>Social app · 10M+ downloads<div class="hint">tap ↻</div></div><div class="back">Real-time feeds, location-based push alerts, a matching engine. And I brought AI-assisted dev into the team: ~25% faster feature delivery.</div></div>
+    <div class="card"><div class="front"><b>A Roku first</b>Brightcourse OTT channel<div class="hint">tap ↻</div></div><div class="back">Sole owner, idea to Roku Store. First Roku channel the company ever shipped. HLS playback ~30% more stable.</div></div>
+    <div class="card"><div class="front"><b>Govt ERP data</b>OpenGov FIN · U.S. counties<div class="hint">tap ↻</div></div><div class="back">Multi-phase ETL migrating county finance data: AP, GL, check registers, 1099s. Every phase delivered on time.</div></div>
+  </div>
+</section>
+
+<section class="s4">
+  <p class="kicker reveal">Side projects, shipped</p>
+  <div class="big reveal">2</div>
+  <h2 class="reveal">new repos</h2>
+  <div class="bar reveal">
+    <span class="pill">DocMind · RAG + pgvector + Claude</span>
+    <span class="pill">Pulse · WebSockets + Redis + BullMQ</span>
+  </div>
+  <p class="sub reveal">Ask your documents questions and get cited answers. And a real-time notification service that groups "Mei and 3 others liked your post".</p>
+  <div class="track"></div>
+</section>
+
+<section class="s5">
+  <div class="blob" style="width:360px;height:360px;background:var(--pink);top:-140px;left:-120px;opacity:.5"></div>
+  <p class="kicker reveal">The plot twist</p>
+  <h2 class="reveal">I went<br>job hunting<br>worldwide</h2>
+  <div class="stats reveal">
+    <div class="stat"><div class="n" data-count="23">0</div><div class="l">applications</div></div>
+    <div class="stat"><div class="n" data-count="7">0</div><div class="l">countries</div></div>
+    <div class="stat"><div class="n" data-count="7">0</div><div class="l">"no"s</div></div>
+  </div>
+  <p class="sub reveal">Tokyo, Dublin, Berlin, London, Paris, New York, and more. Seven rejections. Still sending.</p>
+</section>
+
+<section class="s6">
+  <p class="kicker reveal">Lesson of the year</p>
+  <h2 class="reveal">A "no" is just<br>data</h2>
+  <p class="sub reveal">Every rejection made the next application sharper. Better resume, better cover letters, better portfolio. 2027 is the year the "yes" lands.</p>
+  <div class="tag reveal">So many reasons to keep going!</div>
+</section>
+
+<section class="s3" id="vote">
+  <p class="kicker reveal">Your turn</p>
+  <h2 class="reveal">Where should<br>I land in 2027?</h2>
+  <div class="vote reveal" id="voteBox">
+    <button data-v="Tokyo"><div class="fill"></div><span>🇯🇵 Tokyo <b class="pct"></b></span></button>
+    <button data-v="Dublin"><div class="fill"></div><span>🇮🇪 Dublin <b class="pct"></b></span></button>
+    <button data-v="Berlin"><div class="fill"></div><span>🇩🇪 Berlin <b class="pct"></b></span></button>
+    <button data-v="Remote"><div class="fill"></div><span>🌍 Remote, from India <b class="pct"></b></span></button>
+  </div>
+  <p class="sub" id="voteMsg" style="font-size:15px;opacity:.7">Tap to vote</p>
+</section>
+
+<section class="s8">
+  <p class="kicker reveal">That's a wrap</p>
+  <h1 class="reveal" style="color:var(--pink)">See you<br>in 2027</h1>
+  <p class="sub reveal">Senior Software Engineer · Node.js, React, TypeScript, LLM/RAG. Open to relocation and remote.</p>
+  <div class="reveal" style="margin-top:22px">
+    <a class="btn" href="https://github.com/ankitsingh5102" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn alt" href="https://www.linkedin.com/in/ankit-singh-software-engineer" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(n=>{if(n.dataset.done)return;n.dataset.done=1;const t=+n.dataset.count;let i=0;const s=setInterval(()=>{n.textContent=++i;if(i>=t)clearInterval(s)},900/t)})}}),{threshold:.35});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('flip')));
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+// Vote: remembered on this device only; no fake totals.
+const key='ankit2026vote';
+function show(mine){document.querySelectorAll('#voteBox button').forEach(b=>{const on=b.dataset.v===mine;b.querySelector('.fill').style.width=on?'100%':'0';b.querySelector('.pct').textContent=on?'✓ your pick':'';b.style.borderColor=on?'var(--pink)':''});
+ document.getElementById('voteMsg').textContent='Great pick! Tell me in the comments or DM why '+mine+'.'}
+document.querySelectorAll('#voteBox button').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem(key,b.dataset.v);show(b.dataset.v)}));
+const prev=localStorage.getItem(key);if(prev)show(prev);
+</script>
+</body>
+</html>
