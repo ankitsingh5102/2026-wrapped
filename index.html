@@ -51,10 +51,40 @@ a.btn{display:inline-block;margin:8px;padding:14px 26px;border-radius:999px;back
 .scroll{position:absolute;bottom:26px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;animation:bob 1.6s infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.scroll{animation:none}}
+
+/* --- v2 effects --- */
+.blob{animation:drift 9s ease-in-out infinite alternate}
+.blob:nth-of-type(2){animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.12)}}
+.floaty{position:absolute;font-size:clamp(34px,8vw,64px);z-index:0;animation:float 6s ease-in-out infinite;opacity:.9;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
+.big{background:linear-gradient(100deg,#fff 30%,var(--lime) 50%,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
+@keyframes shine{to{background-position:-150% 0}}
+.cards .card{perspective:900px;background:none;border:none;padding:0;min-height:190px}
+.card .inner{position:relative;width:100%;height:100%;min-height:190px;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.card .front,.card .back{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;display:block!important;text-align:left}
+.card .front{background:var(--ink);color:#fff}
+.card .back{background:var(--pink);color:#fff;transform:rotateY(180deg);font-size:15px;line-height:1.45}
+.card .ico{font-size:40px;display:block;margin-bottom:8px}
+.card:hover .inner{box-shadow:0 14px 30px rgba(0,0,0,.25);border-radius:18px}
+.marquee{width:100vw;overflow:hidden;background:var(--ink);color:var(--lime);padding:14px 0;margin-top:30px;transform:rotate(-2deg)}
+.marquee div{display:inline-block;white-space:nowrap;font-family:"Archivo Black";text-transform:uppercase;font-size:20px;animation:marq 18s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.stat .i{font-size:30px}
+.rings{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.ring{width:84px;text-align:center;font-size:12px;font-weight:800}
+.ring img{width:78px;height:78px;border-radius:50%;object-fit:cover;padding:3px;background:conic-gradient(var(--lime),var(--orange),var(--pink),var(--lime));animation:spin 6s linear infinite}
+.ring img{animation:none}.ring span{display:block;margin-top:6px}
+.ring:hover img{transform:scale(1.08);transition:.3s}
+.pill{transition:transform .25s}.pill:hover{transform:translateY(-4px) rotate(-2deg)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
+@media (prefers-reduced-motion:reduce){.blob,.floaty,.big,.marquee div{animation:none}.big{color:#fff;background:none}}
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
+<canvas id="confetti"></canvas>
 
 <section class="s1">
   <div class="blob" style="width:420px;height:420px;background:var(--orange);top:-120px;right:-140px"></div>
@@ -62,10 +92,12 @@ a.btn{display:inline-block;margin:8px;padding:14px 26px;border-radius:999px;back
   <p class="kicker reveal">Ankit Singh Solanki presents</p>
   <h1 class="reveal">2026<br>Wrapped</h1>
   <div class="tag reveal">Code · Ship · Go global</div>
+  <span class="floaty" style="top:14%;left:10%">💻</span><span class="floaty" style="bottom:18%;right:10%;animation-delay:-2s">🚀</span><span class="floaty" style="top:20%;right:16%;animation-delay:-4s">✨</span>
   <div class="scroll">scroll ↓</div>
 </section>
 
 <section class="s2">
+  <span class="floaty" style="top:12%;left:8%">📱</span><span class="floaty" style="top:16%;right:10%;animation-delay:-3s">⬇️</span>
   <p class="kicker reveal">The apps I build on</p>
   <div class="big reveal">15M+</div>
   <h2 class="reveal">downloads</h2>
@@ -77,9 +109,9 @@ a.btn{display:inline-block;margin:8px;padding:14px 26px;border-radius:999px;back
   <p class="kicker reveal">Things I owned this year</p>
   <h2 class="reveal">Tap to flip</h2>
   <div class="cards reveal">
-    <div class="card"><div class="front"><b>Hiferr</b>Social app · 10M+ downloads<div class="hint">tap ↻</div></div><div class="back">Real-time feeds, location-based push alerts, a matching engine. And I brought AI-assisted dev into the team: ~25% faster feature delivery.</div></div>
-    <div class="card"><div class="front"><b>A Roku first</b>Brightcourse OTT channel<div class="hint">tap ↻</div></div><div class="back">Sole owner, idea to Roku Store. First Roku channel the company ever shipped. HLS playback ~30% more stable.</div></div>
-    <div class="card"><div class="front"><b>Govt ERP data</b>OpenGov FIN · U.S. counties<div class="hint">tap ↻</div></div><div class="back">Multi-phase ETL migrating county finance data: AP, GL, check registers, 1099s. Every phase delivered on time.</div></div>
+    <div class="card"><div class="inner"><div class="front"><span class="ico">📍</span><b>Hiferr</b>Social app · 10M+ downloads<div class="hint">tap to flip ↻</div></div><div class="back">Real-time feeds, location-based push alerts, a matching engine. And I brought AI-assisted dev into the team: ~25% faster feature delivery.</div></div></div>
+    <div class="card"><div class="inner"><div class="front"><span class="ico">📺</span><b>A Roku first</b>Brightcourse OTT channel<div class="hint">tap to flip ↻</div></div><div class="back">Sole owner, idea to Roku Store. First Roku channel the company ever shipped. HLS playback ~30% more stable.</div></div></div>
+    <div class="card"><div class="inner"><div class="front"><span class="ico">🏛️</span><b>Govt ERP data</b>OpenGov FIN · U.S. counties<div class="hint">tap to flip ↻</div></div><div class="back">Multi-phase ETL migrating county finance data: AP, GL, check registers, 1099s. Every phase delivered on time.</div></div></div>
   </div>
 </section>
 
@@ -91,8 +123,9 @@ a.btn{display:inline-block;margin:8px;padding:14px 26px;border-radius:999px;back
     <span class="pill">DocMind · RAG + pgvector + Claude</span>
     <span class="pill">Pulse · WebSockets + Redis + BullMQ</span>
   </div>
+  <span class="floaty" style="top:12%;right:8%">🧠</span><span class="floaty" style="top:16%;left:8%;animation-delay:-3s">🔔</span>
   <p class="sub reveal">Ask your documents questions and get cited answers. And a real-time notification service that groups "Mei and 3 others liked your post".</p>
-  <div class="track"></div>
+  <div class="marquee"><div>Node.js ✦ React ✦ TypeScript ✦ Claude ✦ RAG ✦ pgvector ✦ Redis ✦ BullMQ ✦ Socket.IO ✦ Docker ✦ MongoDB ✦ PostgreSQL ✦ Node.js ✦ React ✦ TypeScript ✦ Claude ✦ RAG ✦ pgvector ✦ Redis ✦ BullMQ ✦ Socket.IO ✦ Docker ✦ MongoDB ✦ PostgreSQL ✦&nbsp;</div></div>
 </section>
 
 <section class="s5">
@@ -100,26 +133,29 @@ a.btn{display:inline-block;margin:8px;padding:14px 26px;border-radius:999px;back
   <p class="kicker reveal">November · the plot twist</p>
   <h2 class="reveal">I went<br>job hunting<br>worldwide</h2>
   <div class="stats reveal">
-    <div class="stat"><div class="n" data-count="23">0</div><div class="l">applications</div></div>
-    <div class="stat"><div class="n" data-count="7">0</div><div class="l">countries</div></div>
+    <div class="stat"><div class="i">✈️</div><div class="n" data-count="23">0</div><div class="l">applications</div></div>
+    <div class="stat"><div class="i">🌍</div><div class="n" data-count="7">0</div><div class="l">countries</div></div>
   </div>
+  <span class="floaty" style="bottom:14%;left:10%">🗼</span><span class="floaty" style="bottom:20%;right:10%;animation-delay:-2s">🏰</span><span class="floaty" style="top:14%;right:12%;animation-delay:-4s">🗽</span>
   <p class="sub reveal">Tokyo, Dublin, Berlin, London, Paris, New York, and more. One month, a whole world of options.</p>
 </section>
 
 <section class="s7">
   <div class="blob" style="width:340px;height:340px;background:var(--pink);bottom:-120px;right:-120px;opacity:.7"></div>
+  <span class="floaty" style="top:10%;left:8%">📸</span><span class="floaty" style="top:12%;right:8%;animation-delay:-3s">🎬</span>
   <p class="kicker reveal">Off the keyboard</p>
   <h2 class="reveal">My Instagram<br>grew up</h2>
+  <div class="rings reveal"><div class="ring"><img src="img/jaipur.jpg" alt="Jaipur highlight" loading="lazy"><span>Jaipur</span></div><div class="ring"><img src="img/travel.jpg" alt="Travel highlight" loading="lazy"><span>Travel</span></div><div class="ring"><img src="img/comedy.jpg" alt="Comedy highlight" loading="lazy"><span>Comedy</span></div><div class="ring"><img src="img/love.jpg" alt="Love highlight" loading="lazy"><span>Love</span></div><div class="ring"><img src="img/us.jpg" alt="Us highlight" loading="lazy"><span>Us</span></div></div>
   <div class="bar reveal">
     <span class="pill">✅ Monetisation unlocked</span>
     <span class="pill">🤝 Paid partnerships eligible</span>
     <span class="pill">📸 Reels, stories, highlights</span>
   </div>
   <p class="sub reveal">Jaipur, travel, comedy and love stories. This year the account went from a hobby to a creator page brands can partner with.</p>
-  <div class="track"></div>
 </section>
 
 <section class="s6">
+  <span class="floaty" style="top:12%;left:10%">🏆</span><span class="floaty" style="bottom:16%;right:10%;animation-delay:-3s">🎉</span>
   <p class="kicker reveal">Lesson of the year</p>
   <h2 class="reveal">Bet on<br>yourself</h2>
   <p class="sub reveal">New projects, a sharper resume, a bigger audience, and the courage to aim worldwide. 2027 is the year it all lands.</p>
@@ -159,6 +195,16 @@ function show(mine){document.querySelectorAll('#voteBox button').forEach(b=>{con
  document.getElementById('voteMsg').textContent='Great pick! Tell me in the comments or DM why '+mine+'.'}
 document.querySelectorAll('#voteBox button').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem(key,b.dataset.v);show(b.dataset.v)}));
 const prev=localStorage.getItem(key);if(prev)show(prev);
+
+// confetti
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let parts=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function boom(n=120){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#e5287f','#1d3ac9','#c9f03c','#f2652b','#fff'];
+ for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*7+4,c:cols[i%5],a:Math.random()*6,life:120});
+ if(parts.length===n)tick()}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);if(parts.length)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height)}
+document.querySelectorAll('#voteBox button').forEach(b=>b.addEventListener('click',()=>boom()));
+const last=document.querySelector('section:last-of-type');new IntersectionObserver(es=>{if(es[0].isIntersecting)boom(160)},{threshold:.6}).observe(last);
 </script>
 </body>
 </html>
